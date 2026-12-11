@@ -29,13 +29,25 @@ export default function Acervo() {
         <h2>Acervo</h2>
         {ehBibliotecario && <Link className="botao" to="/livros/novo">+ Novo livro</Link>}
       </div>
-      <input
-        className="busca"
-        placeholder="Buscar por título, autor ou ISBN…"
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-        autoFocus
-      />
+      <div className="linha-busca">
+        <input
+          className="busca"
+          placeholder="Buscar por título, autor ou ISBN…"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          autoFocus
+        />
+        {busca && (
+          <button className="botao-secundario" type="button" onClick={() => setBusca('')}>
+            Limpar
+          </button>
+        )}
+      </div>
+      {!carregando && livros.length > 0 && (
+        <p className="contador sutil">
+          {livros.length} {livros.length === 1 ? 'livro encontrado' : 'livros encontrados'}
+        </p>
+      )}
       <Mensagem erro={erro} />
       {!carregando && livros.length === 0 && !erro && <p className="vazio">Nenhum livro encontrado.</p>}
       {livros.length > 0 && (
